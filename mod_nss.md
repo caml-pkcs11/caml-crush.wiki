@@ -1,4 +1,4 @@
-# WIP: Apache mod_nss configuration for Caml Crush
+# Apache mod_nss configuration for Caml Crush
 
 ### Dependencies
 sudo apt-get install libapache2-mod-nss
@@ -58,7 +58,8 @@ Edit apache2 SSL site configuration file:
     NSSCertificateDatabase /etc/apache2/nss-ssl
 
     NSSProtocol TLSv1
-    NSSCipherSuite +ecdh_ecdsa_aes_128_sha,+rsa_aes_128_sha,+rsa_aes_256_sha
+    #DHE-RSA* ciphersuites still unsupported, see https://bugzilla.mozilla.org/show_bug.cgi?id=102794
+    NSSCipherSuite +rsa_aes_128_sha,+rsa_aes_256_sha
 
     #This avoids being prompted for a PIN when starting apache
     NSSPassPhraseDialog file:/etc/apache2/nss-ssl/nss-passwd.txt
@@ -88,3 +89,8 @@ Please make sure that the Caml Crush UNIX socket has correct permissions otherwi
     [Fri Apr 03 16:17:19.901368 2015] [:error] [pid 62413] Certificate not found: 'FromReset:web_server'
     error: could not connect to server.
     caml-crush: C_SetupArch: failed detecting architecture
+
+### Using ECC certificate and keys
+Using ECC certificate in `mod_nss` is possible but has not yet been tested. 
+
+SofthHSMv2 (still in beta) has support for ECC cryptography, this page should be updated once it is tested.

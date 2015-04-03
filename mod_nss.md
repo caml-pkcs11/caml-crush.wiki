@@ -13,17 +13,17 @@ The NSS database files will be stored in **/etc/apache2/nss-ssl** :
     umask 0077
     touch nss-passwd.txt
     umask 0
-    chown www-data:www-data *.db
     chown www-data:www-data nss-passwd.txt
 
 Initialize the NSS database (you will be prompted to enter a DB password):
 
     certutil -N -d /etc/apache2/nss-ssl
+    chown www-data:www-data *.db
 
 ### Add a PKCS\#11 middleware to the database
 Now to use credentials stored on a token we need to add it to the database
 
-    modutil -add "<module_name>" -libfile /<path_to_pkcs11_module>/libfoo.so -dbdir /etc/apache2/nss-ssl
+    modutil -add "libp11client" -libfile /usr/local/lib/libp11client.so -dbdir /etc/apache2/nss-ssl
 
 ### Edit trust parameters
 Since the database is empty, no trust is configured, it is therefore necessary to edit trust parameters to use our certificate on the token.
@@ -40,7 +40,9 @@ You should be able to identify CA certificates, now for each of them edit their 
 
 Enable apache support for mod\_nss:
 
-    a2enmod mod_nss
+    a2enmod nss
+    #If OpenSSL ssl module is enable, disable it, otherwise, it will conflict:
+    a2dismod ssl 
 
 Edit **/etc/apache2/mods-enabled/nss.conf** to make sure apache will listen for https:
 
@@ -75,3 +77,13 @@ Stop/start the daemon and check error logs.
 
     apache2ctl stop
     apache2ctl start
+
+## Socket permission issues
+Please make sure that the Caml Crush UNIX socket has correct permissions otherwise, you might have such errors:
+    [Fri Apr 03 16:17:19.900909 2015] [:info] [pid 62413] Configuring server for SSL protocol
+    [Fri Apr 03 16:17:19.900999 2015] [:debug] [pid 62413] nss_engine_init.c(654): Enabling TLS
+    [Fri Apr 03 16:17:19.901049 2015] [:debug] [pid 62413] nss_engine_init.c(825): Configuring permitted SSL ciphers [...]
+    [Fri Apr 03 16:17:19.901075 2015] [:info] [pid 62413] Using nickname FromReset:web_server.
+    [Fri Apr 03 16:17:19.901368 2015] [:error] [pid 62413] Certificate not found: 'FromReset:web_server'
+    error: could not connect to server.
+    caml-crush: C_SetupArch: failed detecting architecture

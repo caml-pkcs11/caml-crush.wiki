@@ -67,7 +67,7 @@ Edit apache2 SSL site configuration file:
     NSSNickname <token_label>:<server_cert_nickname>
     ...
 
-If you use **NSSPassPhraseDialog** then edit **nss-passwd.txt**, if did not provide a DB password, skip the first line.
+If you use **NSSPassPhraseDialog** then edit **nss-passwd.txt**, if you did not provide a DB password, skip the first line.
 
     internal:<password for internal DB>
     <token_label>:<PIN for the PKCS#11 resource>

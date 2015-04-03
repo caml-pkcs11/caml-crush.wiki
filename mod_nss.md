@@ -15,7 +15,7 @@ The NSS database files will be stored in **/etc/apache2/nss-ssl** :
     umask 0
     chown www-data:www-data nss-passwd.txt
 
-Initialize the NSS database (you will be prompted to enter a DB password):
+Initialize the NSS database (you will be prompted to enter a DB password, optional):
 
     certutil -N -d /etc/apache2/nss-ssl
     chown www-data:www-data *.db
@@ -67,7 +67,7 @@ Edit apache2 SSL site configuration file:
     NSSNickname <token_label>:<server_cert_nickname>
     ...
 
-If you use **NSSPassPhraseDialog** then edit **nss-passwd.txt** such as
+If you use **NSSPassPhraseDialog** then edit **nss-passwd.txt**, if did not provide a DB password, skip the first line.
 
     internal:<password for internal DB>
     <token_label>:<PIN for the PKCS#11 resource>

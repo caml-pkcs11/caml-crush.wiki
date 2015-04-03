@@ -80,6 +80,7 @@ Stop/start the daemon and check error logs.
 
 ## Socket permission issues
 Please make sure that the Caml Crush UNIX socket has correct permissions otherwise, you might have such errors:
+
     [Fri Apr 03 16:17:19.900909 2015] [:info] [pid 62413] Configuring server for SSL protocol
     [Fri Apr 03 16:17:19.900999 2015] [:debug] [pid 62413] nss_engine_init.c(654): Enabling TLS
     [Fri Apr 03 16:17:19.901049 2015] [:debug] [pid 62413] nss_engine_init.c(825): Configuring permitted SSL ciphers [...]

@@ -41,7 +41,7 @@ You should be able to identify CA certificates, now for each of them edit their 
 Enable apache support for mod\_nss:
 
     a2enmod nss
-    #If OpenSSL ssl module is enable, disable it, otherwise, it will conflict:
+    #If OpenSSL ssl module is enabled, disable since it could conflict:
     a2dismod ssl 
 
 Edit **/etc/apache2/mods-enabled/nss.conf** to make sure apache will listen for https:

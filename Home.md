@@ -16,9 +16,12 @@ For this purpose we recommend [`opkcs11-tool`](https://github.com/ANSSI-FR/opkcs
 
 [mod_nss](mod_nss)
 
+#### lighttpd
+
+[lighttpd2](lighttpd2)
+
 ### To Be Done
   * Web servers
-    * lighttpd2
     * Apache mod_gnutls
     * nginx
     * strongswan

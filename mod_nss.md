@@ -59,7 +59,8 @@ Edit apache2 SSL site configuration file:
 
     NSSProtocol TLSv1
     #DHE-RSA* ciphersuites still unsupported, see https://bugzilla.mozilla.org/show_bug.cgi?id=102794
-    NSSCipherSuite +rsa_aes_128_sha,+rsa_aes_256_sha
+    #Still, we can enable ECDHE ciphersuites
+    NSSCipherSuite +rsa_aes_128_sha,+rsa_aes_256_sha,+aes_128_sha_256,+aes_256_sha_256,+rsa_aes_128_gcm_sha_256,+ecdhe_rsa_aes_128_sha,+ecdhe_rsa_aes_256_sha,+ecdhe_rsa_aes_128_sha_256,+ecdhe_rsa_aes_128_gcm_sha_256
 
     #This avoids being prompted for a PIN when starting apache
     NSSPassPhraseDialog file:/etc/apache2/nss-ssl/nss-passwd.txt
@@ -85,8 +86,8 @@ Please make sure that the Caml Crush UNIX socket has correct permissions otherwi
     [Fri Apr 03 16:17:19.900909 2015] [:info] [pid 62413] Configuring server for SSL protocol
     [Fri Apr 03 16:17:19.900999 2015] [:debug] [pid 62413] nss_engine_init.c(654): Enabling TLS
     [Fri Apr 03 16:17:19.901049 2015] [:debug] [pid 62413] nss_engine_init.c(825): Configuring permitted SSL ciphers [...]
-    [Fri Apr 03 16:17:19.901075 2015] [:info] [pid 62413] Using nickname FromReset:web_server.
-    [Fri Apr 03 16:17:19.901368 2015] [:error] [pid 62413] Certificate not found: 'FromReset:web_server'
+    [Fri Apr 03 16:17:19.901075 2015] [:info] [pid 62413] Using nickname Test:web_server.
+    [Fri Apr 03 16:17:19.901368 2015] [:error] [pid 62413] Certificate not found: 'Test:web_server'
     error: could not connect to server.
     caml-crush: C_SetupArch: failed detecting architecture
 

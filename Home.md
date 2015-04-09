@@ -11,6 +11,37 @@ We also assume, a software HSM is available on the system (be it SoftHSM, openCr
 It will have to be operational (initialized) and provisioned with cryptographic material.
 For this purpose we recommend [`opkcs11-tool`](https://github.com/ANSSI-FR/opkcs11-tool) or OpenSC's `pkcs11-tool`.
 
+#### Note on key usage segregation
+Depending on the cipher suites that will be used by TLS, key usage segregation might not be possible. Hence, it might be necessary to relax some of the filtering rules to have a working setup.
+
+The following rules should be **commented** out:
+
+    (**** Fixing PKCS#11 with patchset 1 *
+    See FILTER.md for a detailed explanation of patchset 1 and 2.
+    default ON;
+    *)
+    filter_actions_post = [ (".*",
+    (******** CryptokiX conflicting attributes patch addendum for existing objects *)
+    ....
+     (*   (C_DecryptInit, conflicting_attributes_patch_on_existing_objects), *)
+     (*   (C_SignInit, conflicting_attributes_patch_on_existing_objects),    *)
+     (*   (C_FindObjects, conflicting_attributes_patch_on_existing_objects), *)
+    ...
+
+The following rules should be **modified** to use `dangerous_sensitive_keys_escrow_all`:
+
+    (**** Fixing PKCS#11 with patchset 1 *
+    See FILTER.md for a detailed explanation of patchset 1 and 2.
+    default ON;
+    *)
+    filter_actions_post = [ (".*",
+    (******** CryptokiX conflicting attributes patch addendum for existing objects *)
+    ....
+        (C_DecryptInit, dangerous_sensitive_keys_escrow_all),
+        (C_SignInit, dangerous_sensitive_keys_escrow_all),
+        (C_FindObjects, dangerous_sensitive_keys_escrow_all),
+    ...
+
 ### Web Server scenarios
 #### Apache
 

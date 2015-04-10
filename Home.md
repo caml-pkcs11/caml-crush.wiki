@@ -48,11 +48,13 @@ The following rules should be **modified** to use `dangerous_sensitive_keys_escr
   * [lighttpd2](lighttpd2)
   * [nginx](nginx)
 
+### Other services
+  * [strongswan](strongswan)
+
 ### To Be Done
   * Web servers
     * Apache mod_gnutls
   * Other services
-    * strongswan
     * bind DNSSEC
 
   * OSS PKI

@@ -1,7 +1,8 @@
 # Apache mod_nss configuration for Caml Crush
 
 ### Dependencies
-sudo apt-get install libapache2-mod-nss
+
+    sudo apt-get install libapache2-mod-nss
 
 ### Initializing a NSS database
 It is necessary to configure a security database for apache.

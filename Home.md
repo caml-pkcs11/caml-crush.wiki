@@ -51,10 +51,12 @@ The following rules should be **modified** to use `dangerous_sensitive_keys_escr
 
 [lighttpd2](lighttpd2)
 
+#### nginx
+[nginx](nginx)
+
 ### To Be Done
   * Web servers
     * Apache mod_gnutls
-    * nginx
     * strongswan
     * bind DNSSEC
 

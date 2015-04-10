@@ -9,7 +9,7 @@ nginx support for PKCS#11 was introduced in version 1.7.9.
     sudo cp /usr/lib/ssl/engines/engine_pkcs11.so /usr/lib/x86_64-linux-gnu/openssl-1.0.0/engines/libpkcs11.so
 
 ### OpenSSL configuration
-It is necessary to add an engine section in the OpenSSL configuration. The following will affect the **global** OpenSSL configuration on the platform. A more suitable alternative is to use a dedicated configuration file export the `OPENSSL_CONF` variable to `nginx`.
+It is necessary to add an engine section in the OpenSSL configuration. The following will affect the **global** OpenSSL configuration on the platform. A more suitable alternative is to use a dedicated configuration file and to export the `OPENSSL_CONF` variable to `nginx`.
 
 Edit the OpenSSL configuration **/etc/ssl/openssl.cnf** :
 

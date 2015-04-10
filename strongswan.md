@@ -1,7 +1,7 @@
 # strongswan configuration for Caml Crush
 
 ### Dependencies
-This was tested on strongswan 5.2.0 but should work on earlier version as well.
+This was tested on strongswan 5.2.0 but should work on earlier versions as well.
 
     sudo apt-get install libstrongswan-extra-plugins
 

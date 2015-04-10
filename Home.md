@@ -43,20 +43,15 @@ The following rules should be **modified** to use `dangerous_sensitive_keys_escr
     ...
 
 ### Web Server scenarios
-#### Apache
 
-[mod_nss](mod_nss)
-
-#### lighttpd
-
-[lighttpd2](lighttpd2)
-
-#### nginx
-[nginx](nginx)
+  * [Apache and mod_nss](mod_nss)
+  * [lighttpd2](lighttpd2)
+  * [nginx](nginx)
 
 ### To Be Done
   * Web servers
     * Apache mod_gnutls
+  * Other services
     * strongswan
     * bind DNSSEC
 

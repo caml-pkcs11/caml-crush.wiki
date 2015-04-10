@@ -67,4 +67,4 @@ Edit the nginx configuration **/usr/local/nginx/conf** :
 ### Limitations
 Please note that the current configuration requires nginx `master_process` and `daemon` features to be `off`. Hence, it might not be usable in production yet.
 
-Please note that the current support in nginx does not allow to use ECDSA keys.
+Please note that the current support in nginx does not allow to use ECDSA keys stored in a PKCS#11 token.

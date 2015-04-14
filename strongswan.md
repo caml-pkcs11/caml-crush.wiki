@@ -7,29 +7,31 @@ This was tested on strongswan 5.2.0 but should work on earlier versions as well.
 
 ### Strongswan PKCS#11 configuration
 
+The following was tested with RSA and ECDSA authentication.
+
 Edit the pkcs11 strongswan configuration **/etc/strongswan.d/charon/pkcs11.conf** :
 
-    pkcs11 {
-
-    # Whether to load the plugin. Can also be an integer to increase the
-    # priority of this plugin.
+```
+pkcs11 {
     load = yes
 
-    # Whether to load certificates from tokens.
     load_certs = yes
+
     ...
     # List of available PKCS#11 modules.
     modules {
         libp11client {
                 path = /usr/local/lib/libp11client.so
         }
-      }
     }
+}
+```
 
 ### Edit **ipsec.secrets** file to provide PIN and slot information:
 
     #Syntax is %smartcard<slot>:<keyid> "PIN"
     : PIN %smartcard0:123456 "whatever_the_pin_is"
+    #Or use the %prompt instead of the PIN to ask for PIN during startup
 
 ### Sample host2host configuration
 
@@ -45,6 +47,8 @@ conn %default
         keyexchange=ikev1
 
 conn host-host-con
+        #Using IKEv2 for stronger crypto, ikev1 works as well
+        keyexchange=ikev2
         type=transport
         authby=pubkey
         left=192.168.39.54
@@ -56,9 +60,9 @@ conn host-host-con
         right=192.168.39.5
         rightsubnet=192.168.39.5/32
         rightid="C=FR, ST=IDF, O=TestPKI, CN=ClassicIPSec"
-        #Sample suites, should be adapted to enforce modes!
-        esp=aes256gcm128-sha256-modp2048
-        ike=aes256gcm128-sha256-modp2048
+        #Sample suites, should be adapted to your requirements!
+        esp=aes256gcm128-sha256-modp2048!
+        ike=aes256gcm128-sha256-modp2048!
         auto=add
 ```
 
@@ -75,6 +79,4 @@ Restart strongswan and try to establish a connection:
 
 ### Limitations
 Please note that strongswan expects the RSA public key on the token (it cannot derive it from the certificate).
-Furthermore, it is assumed that RSA public key and the associated certificate are `public` PKCS#11 objects, meaning stored with `CKA_PRIVATE` set to `FALSE`.
-
-Caml Crush and strongswan have not yet been tested using ECC certificates and keys, this page should be updated when the test results are known.
+Furthermore, it is assumed that RSA public key and the associated certificate are public PKCS#11 objects, meaning stored with `CKA_PRIVATE` set to `FALSE`.

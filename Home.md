@@ -12,6 +12,9 @@ It will have to be operational (initialized) and provisioned with cryptographic 
 For this purpose we recommend [`opkcs11-tool`](https://github.com/ANSSI-FR/opkcs11-tool) or OpenSC's `pkcs11-tool`.
 
 #### Note on key usage segregation
+
+The following is only applicable if you enabled **do_segregate_usage** in **filter.conf**.
+ 
 Depending on the cipher suites that will be used by TLS, proper key usage segregation is not possible. When the **RSA** cipher suites are negotiated, a key with `CKA_DECRYPT=TRUE` attribute is used during the key exchange. When **RSA** PFS suites are used, the `CKA_SIGN=TRUE` attribute is used. When both types of suites are enabled, those attributes should be both set to `TRUE`, hence breaking key usage segregation. Therefore, it is necessary to relax some of the filtering rules to have a working setup.
 
 The following rules should be **commented** out:

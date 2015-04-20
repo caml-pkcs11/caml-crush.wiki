@@ -100,17 +100,12 @@ In order to have this working, your token needs to be provisioned with an ECC ce
 Since `SoftHSMv2` is still in development, some missing and unimplemented features needs to be worked around. Fortunately, the filtering engine can be used to do just that. The filtering engine needs to be configured to block mechanisms so that NSS does not try to use them, namely:
 
   * CKM_ECDH1_DERIVE
-  * CKM_DES_KEY_GEN
-  * CKM_DES2_KEY_GEN
   * CKM_DES_CBC
-  * CKM_DES_ECB
-  * CKM_DES_CBC_PAD
   * CKM_DES3_ECB
-  * CKM_DES3_CBC_PAD
 
 Assuming the module you compiled is using the `softhsm` alias, the **filter.conf** should be as follows:
 
-    forbidden_mechanisms = [("softhsm", [CKM_ECDH1_DERIVE, CKM_DES_KEY_GEN, CKM_DES2_KEY_GEN, CKM_DES_CBC, CKM_DES_ECB, CKM_DES_CBC_PAD, CKM_DES3_ECB, CKM_DES3_CBC_PAD])]
+    forbidden_mechanisms = [("softhsm", [CKM_ECDH1_DERIVE, CKM_DES_CBC, CKM_DES3_CBC_PAD])]
 
 Add the following ciphersuites to `NSSCipherSuite` parameter in your apache2 configuration:
 

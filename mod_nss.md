@@ -101,7 +101,7 @@ Since `SoftHSMv2` is still in development, some missing and unimplemented featur
 
   * CKM_ECDH1_DERIVE
   * CKM_DES_CBC
-  * CKM_DES3_ECB
+  * CKM_DES3_CBC
 
 Assuming the module you compiled is using the `softhsm` alias, the **filter.conf** should be as follows:
 

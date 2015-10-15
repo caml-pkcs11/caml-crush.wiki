@@ -4,7 +4,7 @@ The wiki is to be provisioned with content that detail how to configure daemons 
 
 ### Pre-requisite
 
-Caml Crush is presumed installed on the server (either packaged or compiled), see [doc](doc/INDEX.md).
+Caml Crush is presumed installed on the server (either packaged or compiled), see [doc](https://github.com/ANSSI-FR/caml-crush/blob/master/doc/INDEX.md).
 
 We also assume, a software HSM is available on the system (be it SoftHSM, openCryptoKi, ...).
 

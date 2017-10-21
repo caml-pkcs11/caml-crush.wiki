@@ -6,7 +6,7 @@ A few hints for folks working with Centos 7.
 
 - After installing the RPM, just do `opam init --comp 4.05.0` as a normal user to get Ocaml. Then you can `opam install whatyouwant`.
 
-- camlcrush deps should be available through opam (camlidl, coccinelle, config-file, camlp4). Install them, also yum-install autoconf, make, gcc, ...
+- camlcrush deps should be available through opam (camlidl, coccinelle, config-file, camlp4). Install them, also yum-install autoconf, make, gcc, ... NOTE: ocamlnet is packaged in opam, however the packaged version is not compiled with TLS enabled, this is why ocamlnet must be locally compiled with this support.
 
 - camlcrush needs to find headers and library for camlidl. After you install camlidl with opam, make them available system-wide with:
 
